@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#fdf8f2;color:#5a4a3a;font-family:'Montserrat',sans-serif;overflow-x:hidden}
+.page{max-width:480px;margin:0 auto;position:relative}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:100;background:rgba(253,248,242,0.92);backdrop-filter:blur(10px);border-bottom:1px solid #e8d8c4}
+.topbar-logo{font-size:10px;letter-spacing:2.5px;color:#b08060;font-weight:500}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.lang-btn{font-size:10px;letter-spacing:1px;color:#b08060;background:none;border:1px solid #d4b896;padding:3px 8px;cursor:pointer;border-radius:2px;transition:background .2s}
+.lang-btn:hover{background:#f5ece0}
+.music-btn{background:none;border:none;cursor:pointer;color:#b08060;font-size:17px;line-height:1;opacity:0.7;transition:opacity .2s}
+.music-btn.on{opacity:1}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 30px 60px;position:relative;background:#fdf8f2;overflow:hidden}
+.hero-flowers{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.photo-frame{width:200px;height:260px;border:1px solid #d4b896;background:#faf4ec;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:28px}
+.photo-frame::before{content:'';position:absolute;inset:7px;border:1px solid #e8d4bc}
+.photo-inner{display:flex;flex-direction:column;align-items:center;gap:8px}
+.photo-inner svg{width:44px;height:44px}
+.photo-inner span{font-size:9px;letter-spacing:3px;color:#c4a080}
+.ornament{color:#b08060;font-size:14px;letter-spacing:10px;margin-bottom:14px;opacity:.5}
+.names{font-family:'Cormorant Garamond',serif;font-size:50px;font-weight:300;color:#3d2e20;letter-spacing:2px;line-height:1.05;margin-bottom:18px}
+.names .amp{color:#b08060;font-style:italic}
+.invite-text{font-size:11px;letter-spacing:1.5px;color:#8a7060;line-height:2;max-width:300px;margin-bottom:22px}
+.studio-tag{font-size:9px;letter-spacing:4px;color:#b08060;border-top:1px solid #e0c9ae;padding-top:14px}
+.section{padding:56px 28px;position:relative}
+.section.alt{background:#fffaf5}
+.section-title{text-align:center;margin-bottom:36px}
+.section-title .sub{display:block;font-size:9px;letter-spacing:4px;color:#b08060;margin-bottom:8px;font-family:'Montserrat',sans-serif}
+.section-title .main{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:#3d2e20;letter-spacing:3px}
+.notice{background:#fff8f0;border:1px solid #e8d4bc;padding:22px 26px;text-align:center;font-size:11px;letter-spacing:1px;line-height:2;color:#8a7060}
+.divider{display:flex;align-items:center;gap:14px;padding:4px 28px}
+.dline{flex:1;height:1px;background:#e8d4bc}
+.dico{color:#c4a070;font-size:13px}
+.prog-list{list-style:none;max-width:340px;margin:0 auto}
+.prog-item{display:grid;grid-template-columns:58px 20px 1fr;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #ecdcc8}
+.prog-item:last-child{border-bottom:none}
+.prog-time{font-size:13px;color:#b08060;font-weight:500;letter-spacing:1px;text-align:right}
+.prog-dot{width:5px;height:5px;border-radius:50%;background:#d4b896;margin:0 auto}
+.prog-ev{font-size:11px;letter-spacing:2px;color:#5a4a3a}
+.timer-section{padding:56px 28px;text-align:center;background:#fffaf5}
+.timer-date{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:300;color:#b08060;letter-spacing:6px;margin-bottom:6px}
+.timer-date small{color:#c4a08066;font-size:26px}
+.timer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:28px;max-width:320px;margin-left:auto;margin-right:auto}
+.t-box{background:#fff8f0;border:1px solid #e8d4bc;padding:14px 6px}
+.t-num{font-family:'Cormorant Garamond',serif;font-size:34px;color:#b08060;font-weight:300;line-height:1;display:block}
+.t-lbl{font-size:7px;letter-spacing:2px;color:#c4a080;margin-top:5px;display:block}
+.address-section{padding:56px 28px;text-align:center}
+.addr-name{font-family:'Cormorant Garamond',serif;font-size:22px;color:#3d2e20;letter-spacing:3px;margin-bottom:6px}
+.addr-text{font-size:11px;letter-spacing:2px;color:#8a7060;line-height:2;margin-bottom:18px}
+.map-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid #d4b896;padding:11px 22px;font-size:9px;letter-spacing:3px;color:#b08060;text-decoration:none;cursor:pointer;background:none;font-family:'Montserrat',sans-serif;transition:background .2s}
+.map-btn:hover{background:#f5ece0}
+.gallery-section{padding:40px 0;overflow:hidden}
+.gallery-scroll{display:flex;gap:10px;padding:0 28px;overflow-x:auto;scrollbar-width:none}
+.gallery-scroll::-webkit-scrollbar{display:none}
+.g-img{min-width:150px;height:210px;background:#faf4ec;border:1px solid #e8d4bc;display:flex;align-items:center;justify-content:center;color:#d4b89655;font-size:28px;flex-shrink:0}
+.form-section{padding:56px 28px;background:#fffaf5}
+.form-open-btn{display:block;width:100%;background:#b08060;color:#fff;border:none;padding:16px;font-size:10px;letter-spacing:4px;font-family:'Montserrat',sans-serif;font-weight:500;cursor:pointer;transition:opacity .2s;text-align:center;text-decoration:none}
+.form-open-btn:hover{opacity:.85}
+.form-note{font-size:10px;letter-spacing:1px;color:#c4a080;text-align:center;margin-top:14px;line-height:1.8}
+.footer{padding:32px 28px 50px;text-align:center;border-top:1px solid #e8d4bc;background:#fdf8f2}
+.footer-studio{font-size:9px;letter-spacing:3px;color:#c4a08077}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="topbar">
+  <div class="topbar-logo">SHAQYRU.STUDIO</div>
+  <div class="topbar-right">
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">RU</button>
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">♪</button>
+  </div>
+</div>
+
+<div class="hero">
+  <svg class="hero-flowers" viewBox="0 0 480 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <g opacity="0.22" transform="translate(-10,-10)">
+      <circle cx="60" cy="60" r="18" fill="#e8b4a0"/><circle cx="90" cy="40" r="12" fill="#f0c8b0"/><circle cx="40" cy="90" r="10" fill="#d4a090"/><circle cx="110" cy="70" r="8" fill="#e8c4b4"/><ellipse cx="75" cy="110" rx="14" ry="8" fill="#f0c8b0" transform="rotate(-30 75 110)"/>
+      <line x1="60" y1="60" x2="90" y2="40" stroke="#c49070" stroke-width="1.5" opacity=".5"/><line x1="60" y1="60" x2="40" y2="90" stroke="#c49070" stroke-width="1.5" opacity=".5"/><line x1="60" y1="60" x2="110" y2="70" stroke="#c49070" stroke-width="1.5" opacity=".5"/><line x1="60" y1="60" x2="75" y2="110" stroke="#c49070" stroke-width="1.5" opacity=".5"/>
+      <ellipse cx="30" cy="50" rx="12" ry="5" fill="#b4c890" transform="rotate(-50 30 50)"/><ellipse cx="120" cy="95" rx="14" ry="5" fill="#a8c080" transform="rotate(20 120 95)"/>
+    </g>
+    <g opacity="0.22" transform="translate(340,-10)">
+      <circle cx="80" cy="55" r="16" fill="#f0b8c8"/><circle cx="55" cy="35" r="11" fill="#f4ccd8"/><circle cx="105" cy="80" r="9" fill="#e8a4b8"/><circle cx="40" cy="70" r="8" fill="#f4ccd8"/><ellipse cx="100" cy="30" rx="12" ry="7" fill="#f0b8c8" transform="rotate(20 100 30)"/>
+      <line x1="80" y1="55" x2="55" y2="35" stroke="#c08090" stroke-width="1.5" opacity=".5"/><line x1="80" y1="55" x2="105" y2="80" stroke="#c08090" stroke-width="1.5" opacity=".5"/><line x1="80" y1="55" x2="40" y2="70" stroke="#c08090" stroke-width="1.5" opacity=".5"/><line x1="80" y1="55" x2="100" y2="30" stroke="#c08090" stroke-width="1.5" opacity=".5"/>
+      <ellipse cx="120" cy="50" rx="13" ry="5" fill="#b4c890" transform="rotate(40 120 50)"/><ellipse cx="30" cy="90" rx="11" ry="4" fill="#a8c080" transform="rotate(-30 30 90)"/>
+    </g>
+    <g opacity="0.18" transform="translate(-15,770)">
+      <circle cx="70" cy="70" r="20" fill="#f0c8b0"/><circle cx="100" cy="45" r="13" fill="#e8b4a0"/><circle cx="40" cy="100" r="11" fill="#f4d4c0"/><ellipse cx="110" cy="90" rx="13" ry="7" fill="#f0c8b0" transform="rotate(15 110 90)"/>
+      <line x1="70" y1="70" x2="100" y2="45" stroke="#c49070" stroke-width="1.5" opacity=".5"/><line x1="70" y1="70" x2="40" y2="100" stroke="#c49070" stroke-width="1.5" opacity=".5"/><line x1="70" y1="70" x2="110" y2="90" stroke="#c49070" stroke-width="1.5" opacity=".5"/>
+      <ellipse cx="25" cy="60" rx="13" ry="5" fill="#b4c890" transform="rotate(-60 25 60)"/>
+    </g>
+    <g opacity="0.18" transform="translate(345,760)">
+      <circle cx="70" cy="80" r="18" fill="#f0b8c8"/><circle cx="45" cy="50" r="12" fill="#f4ccd8"/><circle cx="100" cy="55" r="10" fill="#e8a4b8"/><ellipse cx="105" cy="100" rx="14" ry="6" fill="#f0b8c8" transform="rotate(-20 105 100)"/>
+      <line x1="70" y1="80" x2="45" y2="50" stroke="#c08090" stroke-width="1.5" opacity=".5"/><line x1="70" y1="80" x2="100" y2="55" stroke="#c08090" stroke-width="1.5" opacity=".5"/><line x1="70" y1="80" x2="105" y2="100" stroke="#c08090" stroke-width="1.5" opacity=".5"/>
+      <ellipse cx="130" cy="70" rx="12" ry="5" fill="#a8c080" transform="rotate(30 130 70)"/>
+    </g>
+  </svg>
+
+  <div class="photo-frame">
+    <div class="photo-inner">
+      <svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="16" r="7" stroke="#d4b896" stroke-width="1"/><path d="M7 40c0-8.284 6.716-15 15-15s15 6.716 15 15" stroke="#d4b896" stroke-width="1"/></svg>
+      <span data-kk="ФОТО" data-ru="ФОТО">ФОТО</span>
+    </div>
+  </div>
+
+  <div class="ornament">— ✦ —</div>
+  <div class="names">Шерхан<br><span class="amp">&</span><br>Бану</div>
+  <p class="invite-text" data-kk="Құрметті қонақтар!<br>сіздерді балаларымыз үйлену тойына<br>арналған салтанатты ақ дастарханымыздың<br>қадірлі қонағы болуға шақырамыз!" data-ru="Уважаемые гости!<br>приглашаем вас разделить с нами<br>радость торжества в честь бракосочетания<br>наших детей!">
+    Құрметті қонақтар!<br>сіздерді балаларымыз үйлену тойына<br>арналған салтанатты ақ дастарханымыздың<br>қадірлі қонағы болуға шақырамыз!
+  </p>
+  <div class="studio-tag">@SHAQYRU.STUDIO</div>
+</div>
+
+<div class="section" style="padding-bottom:16px;padding-top:40px">
+  <div class="notice" data-kk="Құрметті қонақтар, адам санын дұрыс<br>есептей алуымыз үшін, форманы тек бір рет<br>толтыруларыңызды сұраймыз!" data-ru="Уважаемые гости, для точного подсчёта<br>гостей просим заполнить форму<br>только один раз!">
+    Құрметті қонақтар, адам санын дұрыс<br>есептей алуымыз үшін, форманы тек бір рет<br>толтыруларыңызды сұраймыз!
+  </div>
+</div>
+
+<div class="section alt">
+  <div class="section-title">
+    <span class="sub" data-kk="ТОЙ БАҒДАРЛАМАСЫ" data-ru="ПРОГРАММА ТОРЖЕСТВА">ТОЙ БАҒДАРЛАМАСЫ</span>
+    <span class="main" data-kk="Той иелері" data-ru="Молодожёны">Той иелері</span>
+  </div>
+  <ul class="prog-list">
+    <li class="prog-item"><div class="prog-time">18:00</div><div class="prog-dot"></div><div class="prog-ev" data-kk="Қонақтардың жиналуы" data-ru="Сбор гостей">Қонақтардың жиналуы</div></li>
+    <li class="prog-item"><div class="prog-time">18:30</div><div class="prog-dot"></div><div class="prog-ev" data-kk="Фотосессия, фуршет" data-ru="Фотосессия, фуршет">Фотосессия, фуршет</div></li>
+    <li class="prog-item"><div class="prog-time">19:00</div><div class="prog-dot"></div><div class="prog-ev" data-kk="Тойдың басталуы" data-ru="Начало торжества">Тойдың басталуы</div></li>
+    <li class="prog-item"><div class="prog-time">21:00</div><div class="prog-dot"></div><div class="prog-ev" data-kk="Ғашықтар вальсі" data-ru="Вальс влюблённых">Ғашықтар вальсі</div></li>
+    <li class="prog-item"><div class="prog-time">22:00</div><div class="prog-dot"></div><div class="prog-ev" data-kk="Тәтті торт" data-ru="Торт">Тәтті торт</div></li>
+    <li class="prog-item"><div class="prog-time">23:30</div><div class="prog-dot"></div><div class="prog-ev" data-kk="Тойбастар" data-ru="Тойбастар">Тойбастар</div></li>
+  </ul>
+</div>
+
+<div class="divider"><div class="dline"></div><div class="dico">✦</div><div class="dline"></div></div>
+
+<div class="address-section">
+  <div class="section-title">
+    <span class="sub" data-kk="МЕКЕН-ЖАЙЫМЫЗ" data-ru="МЕСТО ПРОВЕДЕНИЯ">МЕКЕН-ЖАЙЫМЫЗ</span>
+  </div>
+  <div class="addr-name">Тойхана «Қобыз»</div>
+  <div class="addr-text" data-kk="сағат 18:00-де басталады." data-ru="начало в 18:00.">сағат 18:00-де басталады.</div>
+  <a class="map-btn" href="https://go.2gis.com/jdgfy" target="_blank" data-kk="▼ &nbsp;2GIS КАРТАДА АШУ" data-ru="▼ &nbsp;ОТКРЫТЬ НА 2GIS">▼ &nbsp;2GIS КАРТАДА АШУ</a>
+</div>
+
+<div class="divider"><div class="dline"></div><div class="dico">✦</div><div class="dline"></div></div>
+
+<div class="timer-section">
+  <div class="section-title">
+    <span class="sub" data-kk="ТОЙҒА ДЕЙІН ҚАЛДЫ" data-ru="ДО ТОРЖЕСТВА ОСТАЛОСЬ">ТОЙҒА ДЕЙІН ҚАЛДЫ</span>
+  </div>
+  <div class="timer-date">25 <small>/</small> 10 <small>/</small> 2026</div>
+  <div class="timer-grid">
+    <div class="t-box"><span class="t-num" id="td">00</span><span class="t-lbl" data-kk="КҮНДЕР" data-ru="ДНЕЙ">КҮНДЕР</span></div>
+    <div class="t-box"><span class="t-num" id="th">00</span><span class="t-lbl" data-kk="САҒАТ" data-ru="ЧАСОВ">САҒАТ</span></div>
+    <div class="t-box"><span class="t-num" id="tm">00</span><span class="t-lbl" data-kk="МИНУТ" data-ru="МИНУТ">МИНУТ</span></div>
+    <div class="t-box"><span class="t-num" id="ts">00</span><span class="t-lbl" data-kk="СЕКУНД" data-ru="СЕКУНД">СЕКУНД</span></div>
+  </div>
+</div>
+
+<div class="gallery-section">
+  <div class="section-title" style="padding:0 28px;margin-bottom:22px">
+    <span class="sub" data-kk="ФОТОГАЛЕРЕЯ" data-ru="ФОТОГАЛЕРЕЯ">ФОТОГАЛЕРЕЯ</span>
+  </div>
+  <div class="gallery-scroll">
+    <div class="g-img">✦</div><div class="g-img">✦</div><div class="g-img">✦</div><div class="g-img">✦</div><div class="g-img">✦</div>
+  </div>
+</div>
+
+<div class="form-section">
+  <div class="section-title">
+    <span class="sub" data-kk="RSVP" data-ru="RSVP">RSVP</span>
+    <span class="main" data-kk="Тойға келесіз бе?" data-ru="Придёте на торжество?">Тойға келесіз бе?</span>
+  </div>
+  <a class="form-open-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSedCJpDaoGQLwAAgHRg2ouA0xrLhd_TB-Rmp3l0n2u4M2BQgA/viewform" target="_blank"
+     data-kk="ФОРМАНЫ ТОЛТЫРУ" data-ru="ЗАПОЛНИТЬ ФОРМУ">ФОРМАНЫ ТОЛТЫРУ</a>
+  <p class="form-note" data-kk="Форманы толтырған соң барлық деректер<br>автоматты түрде сақталады." data-ru="После заполнения формы все данные<br>сохраняются автоматически.">
+    Форманы толтырған соң барлық деректер<br>автоматты түрде сақталады.
+  </p>
+</div>
+
+<div class="footer">
+  <div class="footer-studio">SHAQYRU.STUDIO © 2026</div>
+</div>
+
+</div>
+
+<audio id="bgAudio" loop>
+  <source src="https://dl.dropbox.com/scl/fi/xrh59uclb1qr61qb8v6hc/Algyt-Aq-Koilek.mp3?rlkey=2ovqwnqcy52d64lybgdakibz4&st=e679k3bu&dl=0" type="audio/mpeg">
+</audio>
+
+<script>
+var lang='kk';
+var playing=false;
+var audio=document.getElementById('bgAudio');
+
+function toggleLang(){
+  lang = lang==='kk' ? 'ru' : 'kk';
+  document.getElementById('langBtn').textContent = lang==='kk' ? 'RU' : 'KK';
+  document.querySelectorAll('[data-kk]').forEach(function(el){
+    var val = lang==='kk' ? el.getAttribute('data-kk') : el.getAttribute('data-ru');
+    if(el.tagName==='INPUT'||el.tagName==='TEXTAREA'){el.placeholder=val;}
+    else{el.innerHTML=val;}
+  });
+}
+
+function toggleMusic(){
+  var btn=document.getElementById('musicBtn');
+  if(playing){audio.pause();btn.classList.remove('on');playing=false;}
+  else{audio.play().catch(function(){});btn.classList.add('on');playing=true;}
+}
+
+function tick(){
+  var t=new Date('2026-10-25T18:00:00')-new Date();
+  if(t<=0){['td','th','tm','ts'].forEach(function(i){document.getElementById(i).textContent='00'});return;}
+  var d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
+  document.getElementById('td').textContent=String(d).padStart(2,'0');
+  document.getElementById('th').textContent=String(h).padStart(2,'0');
+  document.getElementById('tm').textContent=String(m).padStart(2,'0');
+  document.getElementById('ts').textContent=String(s).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
